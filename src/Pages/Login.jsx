@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { addUser } from "../store/userSlice";
 import { useNavigate } from "react-router";
 import { Link } from "react-router";
+import { API_BASEURL } from "../utils/constants";
 
 
 export default function Login() {
@@ -22,7 +23,7 @@ export default function Login() {
     const handleSubmit = async (e) => {
         try {
             e.preventDefault();
-            const res = await axios.post("http://localhost:3000/auth/signin", {
+            const res = await axios.post(API_BASEURL + "/auth/signin", {
                 email,
                 password
             });
